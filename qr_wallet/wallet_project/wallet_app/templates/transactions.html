@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>📜 Transaction History</h2>
+  <p><strong>Current Balance:</strong> {{ wallet.balance }} ฿</p>
+
+  <table class="table table-bordered mt-3">
+    <thead class="table-light">
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+        <tr>
+          <td>{{ tx.created_at|date:"Y-m-d H:i" }}</td>
+          <td>
+            {% if tx.transaction_type == 'deposit' %}
+              <span class="text-success">Deposit</span>
+            {% elif tx.transaction_type == 'payment' %}
+              <span class="text-danger">Payment</span>
+            {% elif tx.transaction_type == 'receive' %}
+              <span class="text-primary">Receive</span>
+            {% endif %}
+          </td>
+          <td>{{ tx.amount }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3" class="text-center">No transactions yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

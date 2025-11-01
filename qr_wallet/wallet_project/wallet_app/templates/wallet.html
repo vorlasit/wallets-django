@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>💼 My Wallet</h2>
+  <p><strong>User:</strong> {{ wallet.user.username }}</p>
+  <h3>Balance: <span class="text-success">{{ wallet.balance }}</span> ฿</h3>
+  <a href="{% url 'wallet_transactions' %}" class="btn btn-primary mt-3">View Transactions</a>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>💼 All User Wallets</h2>
+
+<p><strong>Total System Balance:</strong> {{ total_balance }} Kip</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>User</th>
+    <th>Balance</th>
+    <th>Last Transaction</th>
+  </tr>
+  {% for wallet in wallets %}
+  <tr>
+    <td>{{ wallet.user.username }}</td>
+    <td>{{ wallet.balance }}</td>
+    <td>
+      {% with wallet.transactions.all|first as last_tx %}
+        {% if last_tx %}
+          {{ last_tx.created_at|date:"Y-m-d H:i" }} ({{ last_tx.transaction_type }})
+        {% else %}
+          -
+        {% endif %}
+      {% endwith %}
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">No wallets yet.</td></tr>
+  {% endfor %}
+</table>
+
+{% endblock %}
